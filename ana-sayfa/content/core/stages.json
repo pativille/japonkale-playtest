@@ -1,0 +1,22 @@
+{"stages":[
+ {"id":"core.demo.s1","rev":1,"hidden":true,
+  "arena":"apartman","mode":"score","seconds":90,
+  "rivals":[{"seat":2,"bot":"rookie"},{"seat":1,"bot":"rookie"},{"seat":3,"bot":"rookie"}],
+  "objective":{"type":"win"},"bonus":[{"type":"goals","n":15},{"type":"clean_sheet","max":1}],
+  "reward":{"clear_xp":20,"star_xp":10},"title":{"tr":"Deneme: Plaj Maçı","en":"Demo: Beach Match"}},
+ {"id":"core.demo.s2","rev":1,"hidden":true,
+  "arena":"meydan","mode":"score","seconds":105,
+  "rivals":[{"seat":2,"bot":"rookie"},{"seat":1,"bot":"rookie"},{"seat":3,"bot":"rookie"}],
+  "objective":{"type":"clean_sheet","max":3},"bonus":[{"type":"clean_sheet","max":1},{"type":"goals","n":1}],
+  "reward":{"clear_xp":20,"star_xp":10},"title":{"tr":"Deneme: Kaleyi Koru","en":"Demo: Guard the Goal"}},
+ {"id":"core.demo.s3","rev":1,"hidden":true,
+  "arena":"cati","mode":"classic","seconds":120,"lives":3,
+  "rivals":[{"seat":2,"bot":"standard"},{"seat":1,"bot":"rookie"},{"seat":3,"bot":"rookie"}],
+  "objective":{"type":"last_standing"},"bonus":[{"type":"win_within","sec":60},{"type":"goals","n":8}],
+  "reward":{"clear_xp":30,"star_xp":10},"title":{"tr":"Deneme: Son Kalan","en":"Demo: Last One Standing"}},
+ {"id":"core.demo.s4","rev":1,"hidden":true,
+  "arena":"meydan","mode":"score","seconds":105,
+  "rivals":[{"seat":2,"bot":"rookie"},{"seat":1,"bot":"rookie"},{"seat":3,"bot":"rookie"}],
+  "objective":{"type":"win"},"bonus":[{"type":"steals","n":6},{"type":"goals","n":18}],
+  "reward":{"clear_xp":20,"star_xp":10},"title":{"tr":"Deneme: Top Kapan","en":"Demo: Ball Stealer"}}
+]}

@@ -1,0 +1,8 @@
+{"tournaments":[{"id":"at.kupa1","rev":1,"title":{"tr":"Mahalle Kupası","en":"Block Cup"},
+  "sizes":[4,8,12,16],"group_size":4,"mode":"score","seconds":105,"abilities":true,"gear":false,
+  "solo":{"matches":4,"arenas":["meydan","okul","apartman","hali"]},
+  "group":{"matches":4,"arenas":["meydan","okul","cati","hali"]},
+  "final":{"matches":4,"arenas":["okul","hali","meydan","okul"]},
+  "points":[4,2,1,0],"tiebreak":["net","wins","scored"],"advance":"final4",
+  "fill_bots":true,"consolation":false,"ready_wait_sec":20,"intermission_sec":15,
+  "rewards":{"champion":["at.kupa1.cup"],"finalist":["at.kupa1.badge"]}}]}
