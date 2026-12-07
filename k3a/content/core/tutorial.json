@@ -1,0 +1,19 @@
+{"tutorial":{"arena":"meydan","bot":"rookie","seconds":120,
+ "steps":[
+  {"id":"core.tut.own_goal","wait":{"type":"timer","sec":4},"timeout":6,"focus":"own_goal","bots":"frozen",
+   "text":{"tr":"Bu SENİN kalen! Onu koruyacaksın.","en":"This is YOUR goal. You guard it!"}},
+  {"id":"core.tut.move","wait":{"type":"moved","m":3},"timeout":8,"focus":"joystick","bots":"frozen",
+   "text":{"tr":"Solda parmağını kaydır: koş!","en":"Slide your thumb on the left: run!"}},
+  {"id":"core.tut.ball","wait":{"type":"has_ball"},"timeout":12,"focus":"joystick","bots":"frozen",
+   "text":{"tr":"Topa koş ve onu kap!","en":"Run to the ball and grab it!"}},
+  {"id":"core.tut.rivals","wait":{"type":"timer","sec":4},"timeout":5,"focus":"rival_goals","bots":"frozen",
+   "text":{"tr":"Bu 3 kale rakiplerin. Her golün +1!","en":"These 3 goals are your rivals'. Goal = +1!"}},
+  {"id":"core.tut.shoot","wait":{"type":"goal_scored"},"timeout":15,"focus":"shoot","bots":"frozen",
+   "text":{"tr":"Top sendeyken ŞUT'a bas: renkli kaleye gol!","en":"With the ball, press SHOOT: score a goal!"}},
+  {"id":"core.tut.defend","wait":{"type":"timer","sec":4},"timeout":5,"focus":"own_goal","bots":"frozen",
+   "text":{"tr":"Kalene gol girerse -1. Kaleni koru!","en":"A goal in your goal is -1. Guard it!"}},
+  {"id":"core.tut.play","wait":{"type":"timer","sec":25},"timeout":25,"focus":"","bots":"active",
+   "text":{"tr":"Şimdi herkes oynuyor. Gol at, kaleni koru!","en":"Now everyone plays. Score and guard!"}},
+  {"id":"core.tut.ready","wait":{"type":"tap"},"timeout":8,"focus":"","bots":"frozen",
+   "text":{"tr":"Hazırsın! Sıra kariyerinde.","en":"You're ready! Your career awaits."}}
+ ]}}
