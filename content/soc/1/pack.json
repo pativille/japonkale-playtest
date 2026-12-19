@@ -1,0 +1,4 @@
+{"id":"soc","content_version":1,"min_app_version":18,"min_catalog":5,
+ "title":{"tr":"Sosyal","en":"Social"},
+ "files":[{"path":"rewards.json","kind":"rewards","sha256":"8c454f7d9bb664ecfd964b6c685b4348213beedb6d24257d53732395456df711"},
+          {"path":"social.json","kind":"social","sha256":"3e159aee7851b0210ab5a654435300496cdc6b7ec5d5e334d428552ae4fc2cd4"}]}

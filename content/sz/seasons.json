@@ -1,0 +1,12 @@
+{"seasons":[
+ {"id":"sz.s01","rev":2,"title":{"tr":"Mahalle Açılışı","en":"Street Opening"},
+  "starts_at":"2026-12-18T00:00:00Z","ends_at":"2027-01-29T00:00:00Z",
+  "tiers":30,"tier_xp":250,"daily_xp_cap":360,"first_match_xp":60,"pass_offer":"eco.o.pass_s01","archive_after":4,
+  "free":[{"tier":1,"gold":40},{"tier":3,"item":"hat_s01_a"},{"tier":5,"gold":40},{"tier":7,"item":"color_sky"},{"tier":8,"item":"title_s01"},{"tier":9,"gold":50},
+          {"tier":11,"gold":50},{"tier":12,"item":"kit_s01_a"},{"tier":14,"gold":50},{"tier":16,"gold":50},{"tier":17,"item":"hat_s01_b"},
+          {"tier":20,"gold":60},{"tier":22,"gold":60},{"tier":24,"gold":60},{"tier":26,"gold":70},{"tier":28,"gold":70},{"tier":30,"item":"badge_s01"}],
+  "paid":[{"tier":1,"item":"kit_s01_p1"},{"tier":2,"gold":100},{"tier":4,"item":"color_cherry"},{"tier":6,"item":"hat_s01_p1"},{"tier":8,"gold":125},
+          {"tier":10,"item":"color_olive"},{"tier":12,"gold":125},{"tier":13,"item":"frame_s01"},{"tier":14,"item":"badge_s01_p1"},{"tier":15,"gold":150},{"tier":18,"item":"hat_s01_p2"},
+          {"tier":19,"gold":150},{"tier":21,"item":"color_lavender"},{"tier":22,"item":"emote_s01"},{"tier":23,"gold":150},{"tier":25,"item":"color_bronze"},{"tier":26,"gold":175},
+          {"tier":27,"item":"badge_s01_p2"},{"tier":29,"gold":175},{"tier":30,"item":"kit_s01_p2"}]}
+]}

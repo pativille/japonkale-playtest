@@ -1,0 +1,7 @@
+{"rewards":[
+ {"id":"ms.l1.cup","level":0,"kind":"trophy","tr":"Mahalle Kupası","en":"Street Cup"},
+ {"id":"ms.l2.cup","level":0,"kind":"trophy","tr":"Semt Kupası","en":"District Cup"},
+ {"id":"ms.l3.cup","level":0,"kind":"trophy","tr":"İlçe Kupası","en":"Borough Cup"},
+ {"id":"ms.l4.cup","level":0,"kind":"trophy","tr":"Şehir Kupası","en":"City Cup"},
+ {"id":"ms.l5.cup","level":0,"kind":"trophy","tr":"Büyük Kupa","en":"Grand Cup"}
+]}

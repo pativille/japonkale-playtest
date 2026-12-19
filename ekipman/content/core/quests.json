@@ -1,0 +1,18 @@
+{"daily":[
+ {"id":"q_matches","cat":"play","goal":3,"online":false,"metric":{"type":"matches"},"tr":"3 maç tamamla","en":"Finish 3 matches"},
+ {"id":"q_goals","cat":"goal","goal":4,"online":false,"metric":{"type":"goals"},"tr":"Rakip kalelere 4 gol at","en":"Score 4 goals"},
+ {"id":"q_win","cat":"win","goal":1,"online":false,"metric":{"type":"win"},"tr":"Bir maçı birinci bitir","en":"Finish a match 1st"},
+ {"id":"q_steals","cat":"steal","goal":5,"online":false,"metric":{"type":"steals"},"tr":"Topu 5 kez kap","en":"Steal the ball 5 times"},
+ {"id":"q_plaj","cat":"map","goal":1,"online":false,"metric":{"type":"arena","id":"apartman"},"tr":"PLAJ'da 1 maç tamamla","en":"Finish a match on BEACH"},
+ {"id":"q_cati","cat":"map","goal":1,"online":false,"metric":{"type":"arena","id":"cati"},"tr":"ÇATI'da 1 maç tamamla","en":"Finish a match on ROOF"},
+ {"id":"q_classic","cat":"mode","goal":1,"online":false,"metric":{"type":"classic"},"tr":"Klasik modda 1 maç tamamla","en":"Finish a Classic match"},
+ {"id":"q_chars","cat":"char","goal":2,"online":false,"metric":{"type":"distinct_archetypes"},"tr":"2 farklı karakterle maç tamamla","en":"Finish matches with 2 characters"},
+ {"id":"q_brace","cat":"goal","goal":1,"online":false,"metric":{"type":"goals_in_match","n":2},"tr":"Tek maçta 2 gol at","en":"Score 2 goals in one match"},
+ {"id":"q_clean","cat":"defend","goal":1,"online":false,"metric":{"type":"score_conceded_max","n":1},"tr":"Skor maçını en çok 1 gol yiyerek bitir","en":"Finish a Score match conceding at most 1"},
+ {"id":"q_friend","cat":"social","goal":1,"online":true,"metric":{"type":"multiplayer"},"tr":"Arkadaşınla (2+ kişi) 1 maç tamamla","en":"Finish a match with a friend (2+ players)"}
+],
+"welcome":[
+ {"id":"w_first_match","cat":"welcome","goal":1,"xp":25,"metric":{"type":"matches"},"tr":"İlk maçını bitir","en":"Finish your first match"},
+ {"id":"w_first_goal","cat":"welcome","goal":1,"xp":15,"metric":{"type":"scored_any"},"tr":"İlk golünü at","en":"Score your first goal"},
+ {"id":"w_three","cat":"welcome","goal":3,"xp":30,"metric":{"type":"matches"},"tr":"3 maç bitir","en":"Finish 3 matches"}
+]}

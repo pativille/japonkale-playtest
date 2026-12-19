@@ -1,0 +1,6 @@
+{"id":"ms","content_version":2,"min_app_version":4,
+ "title":{"tr":"Mahalleden Stada","en":"Street to Stadium"},
+ "files":[{"path":"rewards.json","kind":"rewards","sha256":"cfb2a27bf9d1a41323470de40b1104db8ccab120655b34114709e43222bc33f7"},
+          {"path":"rivals.json","kind":"rivals","sha256":"62335fb67588ca799f9cc38a8a17bdd5a59f4438cf11523e7ec59bcbc0151e65"},
+          {"path":"stages.json","kind":"stages","sha256":"2be52fd8314e7c7843e4863d1d28d593173ef6235f44ffa5e9562bf907ffe8f7"},
+          {"path":"career.json","kind":"career","sha256":"65d696b18a7f63ae41c8a7f9e5a47655727104b1e0e597d45045db9274de6979"}]}

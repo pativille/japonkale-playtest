@@ -1,0 +1,9 @@
+{"format":1,"seq":9,
+ "packs":[{"id":"core","content_version":13,"min_app_version":19,"path":"core/","pack_sha256":"ba5f510508e4dc89fdc4d7996cb919e10c7c34667d9dd72b2edca56855445e8d"},
+          {"id":"ms","content_version":5,"min_app_version":10,"path":"ms/","pack_sha256":"afaba80f7e4925de471f8f63f5535878d4db2849debd19bf83b13cde0f4cc919"},
+          {"id":"nick","content_version":1,"min_app_version":2,"path":"nick/","pack_sha256":"1c3878b7d2344a236214acf0ea3e90b7ab949db8d8b720b5dc49873f7bbe3869"},
+          {"id":"at","content_version":4,"min_app_version":3,"path":"at/","pack_sha256":"5882eeca4b2f6f6bf9ad5c2ea9d9f2d29c17e926ebdb644e5aa1789a5c98209b"},
+          {"id":"soc","content_version":1,"min_app_version":18,"path":"soc/","pack_sha256":"d89ef10a5ec372cbc0564249d463549d8ce72fe3f6c224ea170815c050e904ba"},
+          {"id":"eco","content_version":6,"min_app_version":19,"path":"eco/","pack_sha256":"d4fa010180823066be0409dc3154889f9063c86b73e58344f5839d300d903339"},
+          {"id":"sz","content_version":3,"min_app_version":18,"path":"sz/","pack_sha256":"035665e19b662e6353905f21d1fa6314a61e7fb1285e19fb9e9e59e3221efae9"},
+          {"id":"tour","content_version":1,"min_app_version":17,"path":"tour/","pack_sha256":"d138253d705eee8623a510df5af889d8b148a1e2af4dc0831165e61efe3d67cf"}]}
