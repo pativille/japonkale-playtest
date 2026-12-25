@@ -1,0 +1,8 @@
+{"career":{"id":"core","leagues":[
+ {"id":"core.demo.l1","hidden":true,
+  "name":{"tr":"Deneme Ligi","en":"Demo League"},
+  "unlock":{"type":"always"},
+  "matches":["core.demo.s1","core.demo.s2","core.demo.s4","core.demo.s3"],
+  "points":[4,2,1,0],"tiebreak":["net","wins","scored"],"promote_top":2,"relegate_bottom":0,
+  "objective":{"type":"series_top","n":2},"champion_xp":60}
+]}}

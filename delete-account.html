@@ -1,0 +1,117 @@
+<!doctype html>
+<!--
+  v1.0 (2026-12-17): ürün sahibi onayı (metinler avukat onaylı); geliştirici adı Play Console "Feth Tech".
+  v0.3: saklama süreleri (2 yıl hareketsiz hesap · sonuç 2 yıl · kişisiz makbuz 5 yıl; claude/k4-10 @ 01f5097). v0.2: API davranışı claude/k4-10 @ 0d9df8a (kalıcı ürün geri yükleme + biten turnuvanın durumu saklanmaz).
+  Biçim: Google Play hesap silme sayfası (uygulama + geliştirici adı görünür, uygulamayı kurmadan talep yolu, silinen / kalan veri ve süre).
+  Tek kaynak: docs/PRIVACY_DATA_MAP.md (§1 "Silmede" sütunu, §2 bulgular). ⚠️ işaretli yerler doldurulmadan yayın yok.
+  tools/publish_web.sh bu dosyayı bugün KOPYALAMAZ.
+-->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Japon Kale · Hesap silme / Delete account</title>
+<style>
+  :root { --bg:#0f1820; --fg:#e8eef4; --muted:#a9b6c3; --acc:#ffd13b; --teal:#1ad9cc; --warn:#ff9f43; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { color:var(--acc); font-size:1.6rem; margin:0 0 4px; }
+  h2 { color:var(--teal); font-size:1.15rem; margin:28px 0 6px; }
+  p, li { color:var(--fg); } .muted { color:var(--muted); font-size:.9rem; }
+  .todo { color:var(--warn); font-weight:600; }
+  .box { background:#1c2a36; border-radius:8px; padding:10px 14px; }
+  code { background:#1c2a36; padding:1px 5px; border-radius:4px; font-size:.9em; }
+  nav a, a { color:var(--teal); } nav a { margin-right:12px; }
+  hr { border:0; border-top:1px solid #2a3a48; margin:36px 0; }
+  .tbl { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; } td, th { border-bottom:1px solid #2a3a48; padding:6px 4px; vertical-align:top; text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+
+<section id="tr">
+<h1>Japon Kale · Hesap ve veri silme</h1>
+<p class="box">Uygulama: <strong>Japon Kale</strong> (Google Play, <code>com.japonkale.game</code>)<br>
+Geliştirici: Feth Tech<br>
+<span class="muted">Sürüm 1.0 · Son güncelleme: 17 Aralık 2026</span></p>
+
+<h2>1. Uygulamadan silme (en hızlı)</h2>
+<ol>
+  <li>Japon Kale'yi aç → Ana Sayfa → <strong>AYARLAR</strong>.</li>
+  <li><strong>HESAP ›</strong> → <strong>HESABIMI SİL</strong>.</li>
+  <li>Açıklamayı oku ve düğmeyi <strong>3 saniye basılı tut</strong>.</li>
+</ol>
+<p>Hesap <strong>hemen ve kalıcı olarak</strong> silinir; bekleme süresi ve geri alma yoktur. Giriş yapmadan yalnızca satın alma yaptıysan (misafir hesabı)
+aynı yerden silebilirsin.</p>
+
+<h2>2. Uygulamayı kurmadan silme talebi</h2>
+<p><a href="mailto:tuhutufe@gmail.com?subject=Japon%20Kale%20hesap%20silme">tuhutufe@gmail.com</a> adresine konu satırı <strong>"Japon Kale hesap silme"</strong> olan bir e-posta gönder.
+<strong>En hızlı yol:</strong> uygulamayı yeniden kur, <strong>aynı Google hesabıyla giriş yap</strong> ve yukarıdaki adımla sil — giriş hesabını geri getirir, silme hemen ve eksiksiz olur. Yanıtımızda bu adımları tarif ederiz.<br>
+Uygulamayı kuramıyorsan ve satın alma yaptıysan, hesabın sahibi olduğunu göstermek için Google Play'in sana e-postayla gönderdiği <strong>sipariş numarasını</strong> (GPA.…) yaz; bizdeki kayıtla eşleşirse hesabını biz sileriz. Satın alma yapmadıysan hesabında yalnızca oyun ilerlemesi vardır; uygulamadan silemiyorsan hesap <strong>2 yıl</strong> kullanılmayınca zaten otomatik silinir. <strong>Parolanı, Google hesap bilgilerini ya da ödeme bilgini asla gönderme.</strong></p>
+<p>Talebine en geç <strong>30 gün</strong> içinde yanıt veririz; doğrulanan talepte silmeyi yapıp e-postayla bildiririz.</p>
+
+<h2>3. Ne silinir, ne kalır</h2>
+<div class="tbl"><table>
+  <tr><th>Veri</th><th>Hesap silinince</th></tr>
+  <tr><td>Hesap numarası, Google kimlik bağlantısı, cihaz oturumları</td><td><strong>Hemen silinir.</strong> Tüm cihazlarda oturum kapanır.</td></tr>
+  <tr><td>Bulut kayıt (ilerleme yedeği ve önceki sürümü)</td><td><strong>Hemen silinir.</strong></td></tr>
+  <tr><td>Kalıcı ürünler (ör. Destekçi Paketi) ve Elmas bakiyesi</td><td><strong>Hemen silinir.</strong> Aynı Google Play hesabıyla yeni bir hesap açarsan kalıcı ürünler (ör. Destekçi Paketi) Google Play'den yeniden doğrulanıp yeni hesaba <strong>geri yüklenir</strong>. <strong>Elmas bakiyesi geri yüklenmez</strong>, kaybolur.</td></tr>
+  <tr><td>Resmi turnuva girişleri, kupalar, klasman puanı ve ligi, davet ödülü kayıtları (iki yönde)</td><td><strong>Hemen silinir.</strong> Süren bir turnuvadaysan koltuğun bota geçer.</td></tr>
+  <tr><td>Süren resmi turnuvanın geçici durum kaydı (hesap numarası, takma ad numarası, kostüm, seviye)</td><td>Turnuva bittiği ya da iptal edildiği anda silinir (bir turnuva kayıt kapandıktan sonra en çok 1 saat sürer). (sunucu arızasıyla turnuva hiç kapanmazsa en geç 7 gün daha)</td></tr>
+  <tr><td>Online maç sonuçları</td><td>Hesapla bağı <strong>hemen kaldırılır</strong>; kimseye bağlı olmayan maç kaydı olarak kalır (diğer oyuncuların maç bütünlüğü için); maçtan <strong>2 yıl</strong> sonra otomatik silinir.</td></tr>
+  <tr><td>Satın alma makbuz kaydı (makbuz özeti, ürün, Google Play sipariş no, tarih, iade durumu)</td><td>Hesapla bağı <strong>hemen kaldırılır</strong>; muhasebe ve iade eşleşmesi için saklanır, satın alma tarihinden <strong>5 yıl</strong> sonra otomatik silinir.</td></tr>
+  <tr><td>Kötüye kullanım sayaçları</td><td>Hesaba ait olanlar hemen silinir (diğerleri 3 günde).</td></tr>
+  <tr><td>Anonim kullanım istatistiği ve hata özeti</td><td>Hesaba bağlı değildir, kişiye göre bulunamaz; <strong>90 gün</strong> içinde otomatik silinir. Hemen durdurmak için AYARLAR → HESAP → Anonim istatistik: KAPALI.</td></tr>
+  <tr><td>Bu cihazdaki ilerleme ve ayarlar</td><td><strong>Kalır</strong>; oyun misafir olarak devam eder. Silmek için uygulamayı kaldır ya da Android'de uygulama verilerini temizle.</td></tr>
+  <tr><td>Google Play'deki satın alma geçmişin, AdMob'un topladığı veriler</td><td>Google'da tutulur; bizim silmemiz bunları etkilemez. Google hesabından yönetebilirsin.</td></tr>
+</table></div>
+<p class="muted">Ayrıntılı gizlilik politikası: <a href="privacy-app.html">privacy-app.html</a>.</p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Japon Kale · Delete your account and data</h1>
+<p class="box">App: <strong>Japon Kale</strong> (Google Play, <code>com.japonkale.game</code>)<br>
+Developer: Feth Tech<br>
+<span class="muted">Version 1.0 · Last updated: 17 December 2026</span></p>
+
+<h2>1. Delete in the app (fastest)</h2>
+<ol>
+  <li>Open Japon Kale → Home → <strong>SETTINGS</strong>.</li>
+  <li><strong>ACCOUNT ›</strong> → <strong>DELETE MY ACCOUNT</strong>.</li>
+  <li>Read the explanation and <strong>hold the button for 3 seconds</strong>.</li>
+</ol>
+<p>Your account is deleted <strong>immediately and permanently</strong>; there is no waiting period and no undo. If you only made a purchase without signing in
+(guest account), you can delete it from the same place.</p>
+
+<h2>2. Request deletion without installing the app</h2>
+<p>Send an email to <a href="mailto:tuhutufe@gmail.com?subject=Japon%20Kale%20account%20deletion">tuhutufe@gmail.com</a> with the subject <strong>"Japon Kale account deletion"</strong>.
+<strong>Fastest way:</strong> reinstall the app, <strong>sign in with the same Google account</strong> and delete it with the step above — signing in restores your account, so deletion is immediate and complete. Our reply will describe these steps.<br>
+If you cannot install the app and you made a purchase, include the Google Play <strong>order number</strong> (GPA.…) from the receipt email Google sent you to show the account is yours; if it matches our record we delete the account for you. If you made no purchase, your account only holds game progress; if you cannot delete it in the app it is deleted automatically after <strong>2 years</strong> without use. <strong>Never send your password, Google account details or payment details.</strong></p>
+<p>We reply within <strong>30 days</strong> at the latest; for a verified request we delete the account and confirm by email.</p>
+
+<h2>3. What is deleted and what is kept</h2>
+<div class="tbl"><table>
+  <tr><th>Data</th><th>When the account is deleted</th></tr>
+  <tr><td>Account number, Google ID link, device sessions</td><td><strong>Deleted immediately.</strong> You are signed out on all devices.</td></tr>
+  <tr><td>Cloud save (progress backup and its previous version)</td><td><strong>Deleted immediately.</strong></td></tr>
+  <tr><td>Permanent products (e.g. Supporter Pack) and Gem balance</td><td><strong>Deleted immediately.</strong> If you create a new account with the same Google Play account, permanent products (e.g. Supporter Pack) are re-verified with Google Play and <strong>restored</strong> to it. <strong>Gem balances are not restored</strong> and are lost.</td></tr>
+  <tr><td>Official tournament entries, trophies, rank points and league, invite reward entries (both ways)</td><td><strong>Deleted immediately.</strong> If you are in a running tournament, a bot takes your seat.</td></tr>
+  <tr><td>Temporary state of a running official tournament (account number, nickname number, outfit, level)</td><td>Deleted as soon as the tournament ends or is cancelled (a tournament runs at most 1 hour after registration closes). (if a server fault means the tournament never closes, at most 7 more days)</td></tr>
+  <tr><td>Online match results</td><td>The link to your account is <strong>removed immediately</strong>; kept as a match record not linked to anyone (for other players' match integrity); deleted automatically <strong>2 years</strong> after the match.</td></tr>
+  <tr><td>Purchase receipt record (receipt hash, product, Google Play order number, date, refund status)</td><td>The link to your account is <strong>removed immediately</strong>; kept for accounting and refund matching and deleted automatically <strong>5 years</strong> after the purchase date.</td></tr>
+  <tr><td>Abuse-prevention counters</td><td>Those for your account are deleted immediately (others within 3 days).</td></tr>
+  <tr><td>Anonymous usage stats and error summaries</td><td>Not linked to your account and cannot be found per person; deleted automatically within <strong>90 days</strong>. To stop now: SETTINGS → ACCOUNT → Anonymous stats: OFF.</td></tr>
+  <tr><td>Progress and settings on this device</td><td><strong>Kept</strong>; the game continues as a guest. To remove them, uninstall the app or clear its data in Android settings.</td></tr>
+  <tr><td>Your Google Play purchase history, data collected by AdMob</td><td>Held by Google; our deletion does not affect them. Manage them in your Google account.</td></tr>
+</table></div>
+<p class="muted">Full privacy policy: <a href="privacy-app.html">privacy-app.html</a>.</p>
+</section>
+</main>
+</body>
+</html>

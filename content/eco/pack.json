@@ -1,0 +1,5 @@
+{"id":"eco","content_version":16,"min_app_version":29,"min_catalog":6,
+ "title":{"tr":"Ekonomi","en":"Economy"},
+ "files":[{"path":"economy.json","kind":"economy","sha256":"5c5a12325916719ea94054f4e9b91972d7ff604814d1bf306ad942899adba366"},
+          {"path":"curve.json","kind":"curve","sha256":"7b6797af242659e4d209d6b8518fbffb8533f45d64a4fdfab63dc4db0dddf19e"},
+          {"path":"store.json","kind":"store","sha256":"0357dc4eda3accbdf76e6da31440296b4c8ddc2a36237bdf155fd9552107eff6"}]}

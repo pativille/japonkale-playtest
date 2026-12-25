@@ -1,0 +1,4 @@
+{"id":"tour","content_version":1,"min_app_version":17,"min_catalog":1,
+ "title":{"tr":"Resmi Kupa","en":"Official Cup"},
+ "files":[{"path":"rewards.json","kind":"rewards","sha256":"3042eaca4ba9a28c89670852edc2dd2d4064a8914b719075ccd35d2f803164f7"},
+          {"path":"official.json","kind":"official","sha256":"a3d32373598ba44fd38c0b113d11512fab32ea69e7be0b132a1ff7e417409da4"}]}

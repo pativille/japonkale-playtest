@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head><script>(function () {
+var W = window, J = W.jkGl = { on: 0, async: 1, par: 0, made: 0, drawn: 0, skipped: 0, bad: 0, wait: function () { return 0; } };
+if (/[?&]golge=0/.test(W.location.search) || !W.WebGL2RenderingContext) return;
+var N = W.navigator, webkit = /^Apple/.test(N.vendor || '') || /iPhone|iPad|iPod/.test(N.userAgent);
+if (webkit && !/[?&]golge=1/.test(W.location.search)) return;
+var P = W.WebGL2RenderingContext.prototype, C = W.HTMLCanvasElement.prototype, get0 = C.getContext, BIG = 30000, VBLOCK = 4096;
+function Loc(p, n) { this.p = p; this.n = n; this.f = null; this.a = null; }
+function hook(g) {
+var ext = g.getExtension('KHR_parallel_shader_compile'), cur = null, wait = [];
+J.on = 1; J.par = ext ? 1 : 0;
+function issue(p) {
+var k = p.__k, i, s;
+for (i = 0; i < k.sh.length; i++) { s = k.sh[i]; P.shaderSource.call(g, s, s.__src); P.compileShader.call(g, s); }
+P.linkProgram.call(g, p);
+k.s = 1; J.drawn++;
+}
+function finish(p) {
+var k = p.__k, i, l, t, id;
+if (!P.getProgramParameter.call(g, p, 35714) && !g.isContextLost()) {
+J.bad++;
+console.error('golge: ' + P.getProgramInfoLog.call(g, p) + ' ' + k.sh.map(function (s) { return P.getShaderInfoLog.call(g, s); }).join(' '));
+}
+for (i = 0; i < k.sh.length; i++) { k.sh[i].__src = ''; if (k.sh[i].__del) P.deleteShader.call(g, k.sh[i]); }
+p.__k = null;
+for (i = 0; i < k.b.length; i++) {
+id = P.getUniformBlockIndex.call(g, p, k.b[i][0]);
+if (id !== 4294967295) P.uniformBlockBinding.call(g, p, id, k.b[i][1]);
+}
+P.useProgram.call(g, p);
+t = p.uniformLocsById || {};
+for (id in t) if (t[id] instanceof Loc) t[id] = t[id].r = P.getUniformLocation.call(g, p, t[id].n);
+for (i = 0; i < k.l.length; i++) { l = k.l[i]; if (l.f && l.r) l.f.apply(g, [l.r].concat(l.a)); }
+if (cur !== p) P.useProgram.call(g, cur && !cur.__k ? cur : null);
+i = wait.indexOf(p); if (i >= 0) wait.splice(i, 1);
+}
+function ready() {
+var p = cur;
+if (!p || !p.__k) return true;
+if (p.__k.s === 0) { issue(p); wait.push(p); }
+if (J.async && ext) { J.skipped++; return false; }
+finish(p);
+return true;
+}
+J.wait = function () {
+for (var i = wait.length - 1; i >= 0; i--) if (!ext || P.getProgramParameter.call(g, wait[i], 37297)) finish(wait[i]);
+return wait.length;
+};
+g.shaderSource = function (s, src) { s.__src = src; if (src.length <= BIG) P.shaderSource.call(g, s, src); };
+g.compileShader = function (s) { if (s.__src.length <= BIG) { s.__src = ''; P.compileShader.call(g, s); } };
+g.getShaderParameter = function (s, n) { return s.__src && n === 35713 ? true : P.getShaderParameter.call(g, s, n); };
+g.getShaderInfoLog = function (s) { return s.__src ? '' : P.getShaderInfoLog.call(g, s); };
+g.deleteShader = function (s) { if (s && s.__src) s.__del = 1; else P.deleteShader.call(g, s); };
+g.attachShader = function (p, s) { (p.__sh = p.__sh || []).push(s); P.attachShader.call(g, p, s); };
+g.linkProgram = function (p) {
+var sh = p.__sh || [], big = sh.length > 0, u = [], seen = {}, i, m, re;
+p.__sh = null; J.made++;
+for (i = 0; i < sh.length; i++) big = big && !!sh[i].__src;
+if (!big) {
+for (i = 0; i < sh.length; i++) if (sh[i].__src) { P.shaderSource.call(g, sh[i], sh[i].__src); sh[i].__src = ''; P.compileShader.call(g, sh[i]); if (sh[i].__del) P.deleteShader.call(g, sh[i]); }
+P.linkProgram.call(g, p); return;
+}
+for (i = 0; i < sh.length; i++) {
+re = /^[ \t]*(?:layout\([^)]*\)\s*)?uniform\s+(?:(?:highp|mediump|lowp)\s+)?\w+(?:\[[^\]]*\])?\s+(\w+)\s*(?:\[[^\]]*\]\s*)?;/gm;
+while ((m = re.exec(sh[i].__src))) if (!seen[m[1]]) { seen[m[1]] = 1; u.push(m[1]); }
+}
+p.__k = { s: 0, sh: sh, u: u, l: [], b: [] };
+};
+g.getProgramParameter = function (p, n) {
+if (p && p.__k) { if (n === 35714) return true; if (n === 35718) return p.__k.u.length; if (n === 35716) return 0; }
+return P.getProgramParameter.call(g, p, n);
+};
+g.getProgramInfoLog = function (p) { return p && p.__k ? '' : P.getProgramInfoLog.call(g, p); };
+g.getActiveUniform = function (p, i) { return p.__k ? { name: p.__k.u[i], size: 1, type: 5126 } : P.getActiveUniform.call(g, p, i); };
+g.getUniformLocation = function (p, n) {
+if (!p.__k) return P.getUniformLocation.call(g, p, n);
+for (var i = 0; i < p.__k.l.length; i++) if (p.__k.l[i].n === n) return p.__k.l[i];
+var l = new Loc(p, n); p.__k.l.push(l); return l;
+};
+g.getUniformBlockIndex = function (p, n) {
+if (!p.__k) return P.getUniformBlockIndex.call(g, p, n);
+for (var i = 0; i < p.__k.sh.length; i++) if (new RegExp('uniform\\s+' + n + '\\b').test(p.__k.sh[i].__src)) { (p.__bn = p.__bn || []).push(n); return VBLOCK + p.__bn.length - 1; }
+return 4294967295;
+};
+g.uniformBlockBinding = function (p, i, b) {
+if (i >= VBLOCK && p.__bn) {
+if (p.__k) { p.__k.b.push([p.__bn[i - VBLOCK], b]); return; }
+i = P.getUniformBlockIndex.call(g, p, p.__bn[i - VBLOCK]); if (i === 4294967295) return;
+}
+P.uniformBlockBinding.call(g, p, i, b);
+};
+g.useProgram = function (p) { cur = p; if (!p || !p.__k) P.useProgram.call(g, p); };
+g.deleteProgram = function (p) { if (p && p.__k) { var i = wait.indexOf(p); if (i >= 0) wait.splice(i, 1); p.__k = null; } P.deleteProgram.call(g, p); };
+function heap(d, o, n) { return n === undefined ? d.slice(o || 0) : d.slice(o || 0, (o || 0) + n); }
+['1f', '1i', '1ui'].forEach(function (s) {
+var f = P['uniform' + s];
+g['uniform' + s] = function (l, x) { if (l instanceof Loc) { if (l.p.__k) { l.f = f; l.a = [x]; return; } l = l.r || null; } f.call(g, l, x); };
+});
+[['2f', 2], ['2i', 2], ['3f', 3], ['4f', 4], ['4i', 4]].forEach(function (d) {
+var f = P['uniform' + d[0]];
+g['uniform' + d[0]] = function (l, x, y, z, w) {
+if (l instanceof Loc) { if (l.p.__k) { l.f = f; l.a = [x, y, z, w].slice(0, d[1]); return; } l = l.r || null; }
+if (d[1] === 2) f.call(g, l, x, y); else if (d[1] === 3) f.call(g, l, x, y, z); else f.call(g, l, x, y, z, w);
+};
+});
+['1fv', '2fv', '3fv', '4fv', '1iv', '2iv', '3iv', '4iv', '1uiv', '2uiv', '3uiv', '4uiv'].forEach(function (s) {
+var f = P['uniform' + s];
+g['uniform' + s] = function (l, d, o, n) {
+if (l instanceof Loc) { if (l.p.__k) { l.f = f; l.a = [heap(d, o, n)]; return; } l = l.r || null; }
+if (n === undefined) f.call(g, l, d); else f.call(g, l, d, o, n);
+};
+});
+['2fv', '3fv', '4fv'].forEach(function (s) {
+var f = P['uniformMatrix' + s];
+g['uniformMatrix' + s] = function (l, t, d, o, n) {
+if (l instanceof Loc) { if (l.p.__k) { l.f = f; l.a = [t, heap(d, o, n)]; return; } l = l.r || null; }
+if (n === undefined) f.call(g, l, t, d); else f.call(g, l, t, d, o, n);
+};
+});
+g.drawArrays = function (m, a, n) { if (ready()) P.drawArrays.call(g, m, a, n); };
+g.drawElements = function (m, n, t, o) { if (ready()) P.drawElements.call(g, m, n, t, o); };
+g.drawArraysInstanced = function (m, a, n, c) { if (ready()) P.drawArraysInstanced.call(g, m, a, n, c); };
+g.drawElementsInstanced = function (m, n, t, o, c) { if (ready()) P.drawElementsInstanced.call(g, m, n, t, o, c); };
+}
+C.getContext = function (t) {
+var g = get0.apply(this, arguments);
+if (g && t === 'webgl2' && !g.__jk) { g.__jk = 1; hook(g); }
+return g;
+};
+})();</script>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Japon Kale · p2612251354 · 42414e9</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #0b3345;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="g2612251354.icon.png" />
+<link rel="apple-touch-icon" href="g2612251354.apple-touch-icon.png"/>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><meta name='apple-mobile-web-app-title' content='Japon Kale'><meta name='theme-color' content='#0b3345'><link rel='manifest' href='manifest.json'><style>html,body{margin:0;height:100%;overflow:hidden;touch-action: none;overscroll-behavior: none;-webkit-user-select: none;user-select: none;-webkit-touch-callout: none;-webkit-tap-highlight-color: transparent;}body,canvas,#status{background:#0b3345 !important;}#status{pointer-events:none;z-index:1;}#status-progress{opacity:0;}.jk-on #status-splash{visibility:hidden;}#jk-top{position:absolute;left:50%;top:50%;background-repeat:no-repeat;background-position:center;will-change:transform;animation:jk-top 1.5s infinite;}@keyframes jk-top{0%,50%,100%{transform:translateY(0) rotate(0deg);animation-timing-function:cubic-bezier(.2,.7,.4,1);}25%{transform:translateY(-14%) rotate(-10deg);animation-timing-function:cubic-bezier(.6,0,.8,.3);}75%{transform:translateY(-14%) rotate(10deg);animation-timing-function:cubic-bezier(.6,0,.8,.3);}}#jk-bar{position:absolute;left:32%;width:36%;bottom:16%;height:6px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.16);}#jk-bar i{position:absolute;top:0;right:0;bottom:0;left:0;background:#ffd13b;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear;}#jk-bar b{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));will-change:transform;animation:jk-isik 1.2s linear infinite;}@keyframes jk-isik{from{transform:translateX(-100%);}to{transform:translateX(340%);}}@keyframes jk-soluk{from{opacity:.55;}to{opacity:1;}}.jk-calm #jk-top{animation:none;}.jk-calm #jk-bar b{animation:none;opacity:0;}.jk-calm #jk-bar{will-change:opacity;animation:jk-soluk 1.4s ease-in-out infinite alternate;}canvas{touch-action: none;-webkit-user-select: none;user-select: none;outline: none;}#rotate-overlay{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:#0b1a12;color:#fff;font:600 22px/1.4 -apple-system,system-ui,sans-serif;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;touch-action: none;}#rotate-overlay .r1{font-size:72px;line-height:1;}#rotate-overlay .r2{font-size:15px;font-weight:400;opacity:.7;margin-top:8px;}@media (orientation:portrait){#rotate-overlay{display:flex;}}</style><script>(function(){var D=document,W=window,s,im,bar,end=0,idle=0;function calm(v){D.documentElement.classList.toggle('jk-calm',!!v||!!(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));}var on=0;try{on=localStorage.getItem('jk_calm')==='1';}catch(e){}calm(on);D.addEventListener('pointerdown',function(){if(!W.jkBoot.gone)W.jkBoot.tap=1;},true);W.jkBoot={gone:0,tap:0,calm:function(v){try{localStorage.setItem('jk_calm',v?'1':'0');}catch(e){}calm(v);},step:function(f){idle=0;if(bar)bar.firstChild.style.transform='scaleX('+(.7+.3*f)+')';},done:function(f){if(end)return;end=1;if(!s){this.gone=1;return;}if(bar){bar.style.transition='opacity .15s';bar.style.animation='none';bar.style.opacity='0';}if(f){s.style.transition='opacity .2s';s.style.opacity='0';}else if(im){im.style.transform=getComputedStyle(im).transform;im.style.animation='none';void im.offsetWidth;im.style.transition='transform .18s ease-out';im.style.transform='none';}var me=this;setTimeout(function(){Element.prototype.remove.call(s);me.gone=1;},f?220:200);}};D.addEventListener('DOMContentLoaded',function(){s=D.getElementById('status');var im0=D.getElementById('status-splash');var p=D.getElementById('status-progress');if(!s||!p)return;bar=D.createElement('div');bar.id='jk-bar';bar.innerHTML='<i></i><b></b>';s.appendChild(bar);im=D.createElement('div');im.id='jk-top';im.style.backgroundImage='url('+im0.src+')';function fit(){var m=Math.min(s.clientWidth,s.clientHeight),q=Math.round(m*.42/2)*2;im.style.backgroundSize=m+'px '+m+'px';im.style.width=im.style.height=q+'px';im.style.margin=(-q/2)+'px 0 0 '+(-q/2)+'px';}fit();W.addEventListener('resize',fit);s.appendChild(im);function on(){s.classList.add('jk-on');}if(im0.complete)on();else im0.addEventListener('load',on);s.remove=function(){W.jkBoot.step(0);(function w(){if(end)return;if(++idle>25)W.jkBoot.done(1);else setTimeout(w,1000);})();};new MutationObserver(function(){if(p.style.display==='none')bar.style.display='none';if(p.max>0&&p.hasAttribute('value'))bar.firstChild.style.transform='scaleX('+Math.min(1,p.value/p.max)*.7+')';}).observe(p,{attributes:true});});})();</script><script>document.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});['gesturestart','gesturechange','gestureend','contextmenu','selectstart'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();});});(function(){function add(){if(document.getElementById('rotate-overlay'))return;var d=document.createElement('div');d.id='rotate-overlay';d.innerHTML='<div class=r1>&#8635;</div><div>Lütfen telefonu yatay çevirin</div><div class=r2>Please rotate your phone to landscape</div>';document.body.appendChild(d);}if(document.body){add();}else{document.addEventListener('DOMContentLoaded',add);}})();</script>
+	<script>(function(){var R='2612251354',T=3000,t0=Date.now(),c=window.__jk_content={state:'pending',files:{},ms:0,run:R};function ok(p){return typeof p==='string'&&/^[a-z0-9_.\/-]{1,96}$/.test(p)&&p.indexOf('..')<0&&p.charAt(0)!=='/';}function get(p,q,o){return fetch('content/'+p+q,o||{}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}setTimeout(function(){if(c.state==='pending')c.state='timeout';},T);var f={};get('index.json','?r='+R,{cache:'no-cache'}).then(function(t){f['index.json']=t;var ps=(JSON.parse(t)||{}).packs;if(!(ps instanceof Array))throw new Error('index');return Promise.all(ps.slice(0,16).map(function(e){if(!e||!ok(e.path)||typeof e.pack_sha256!=='string')return null;return get(e.path+'pack.json','?h='+e.pack_sha256).then(function(pt){f[e.path+'pack.json']=pt;var fl=(JSON.parse(pt)||{}).files;if(!(fl instanceof Array))return null;return Promise.all(fl.slice(0,32).map(function(x){if(!x||!ok(x.path)||typeof x.sha256!=='string')return null;return get(e.path+x.path,'?h='+x.sha256).then(function(xt){f[e.path+x.path]=xt;}).catch(function(){});}));}).catch(function(){});}));}).then(function(){if(c.state==='pending'){c.files=f;c.ms=Date.now()-t0;c.state='ready';}else if(!c.taken){c.state='late';}},function(){if(c.state==='pending')c.state='fail';});})();</script></head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="g2612251354.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="g2612251354.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"g2612251354","experimentalVK":false,"fileSizes":{"g2612251354.pck":17700608,"g2612251354.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = (function(e){var c=window.__jk_content;if(!c||!e||typeof e.start!=='function')return e;var os=e.start;e.start=function(){var a=arguments;return new Promise(function(res){(function w(){if(c.state!=='pending')return res();setTimeout(w,50);})();}).then(function(){return os.apply(e,a);});};return e;})(new Engine(GODOT_CONFIG));
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	<div id='build-tag' style='position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 3px);left:calc(env(safe-area-inset-left,0px) + 12px);font:10px/1.2 monospace;color:#fff;opacity:.45;pointer-events:none;z-index:9999;text-shadow:0 0 3px #000'>p2612251354 · 42414e9</div><script>(function(){var me='2612251354';if(/[?&]r=/.test(location.search))return;fetch('latest.txt?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){t=(t||'').trim();if(t&&t!==me){location.replace('./?r='+encodeURIComponent(t));}}).catch(function(){});})();</script></body>
+</html>
+

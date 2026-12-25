@@ -1,0 +1,17 @@
+{"rivals":[
+ {"id":"ms.r.cemal","name":{"tr":"Cemal Abi","en":"Big Cemal"},"boss":true,"bot":"rookie","archetype":"shooter","look":"barbarian","home_arena":"meydan","cosmetics":{"hat":"hat_kasket","kit":"kit_stripes","number":9,"celebration":"cel_wave"}},
+ {"id":"ms.r.tuncay","name":{"tr":"Turbo Tuncay","en":"Turbo Tuncay"},"bot":"rookie","cosmetics":{"number":7}},
+ {"id":"ms.r.ali","name":{"tr":"Minik Ali","en":"Little Ali"},"bot":"rookie","look":"rogue_hooded","cosmetics":{"number":3}},
+ {"id":"ms.r.nuri","name":{"tr":"Kaptan Nuri","en":"Captain Nuri"},"boss":true,"bot":"standard","archetype":"playmaker","look":"rogue_hooded","home_arena":"apartman","cosmetics":{"hat":"hat_bandana","kit":"kit_hoops","number":10,"celebration":"cel_slide"}},
+ {"id":"ms.r.selin","name":{"tr":"Çevik Selin","en":"Swift Selin"},"bot":"rookie","cosmetics":{"number":11}},
+ {"id":"ms.r.can","name":{"tr":"Sakar Can","en":"Clumsy Can"},"bot":"rookie","look":"barbarian","cosmetics":{"number":4}},
+ {"id":"ms.r.hakan","name":{"tr":"Füze Hakan","en":"Rocket Hakan"},"boss":true,"bot":"standard","archetype":"shooter","look":"barbarian","home_arena":"cati","cosmetics":{"hat":"hat_beanie","kit":"kit_halves","number":99,"celebration":"cel_dance"}},
+ {"id":"ms.r.ece","name":{"tr":"As Ece","en":"Ace Ece"},"bot":"standard","look":"rogue_hooded","cosmetics":{"number":8}},
+ {"id":"ms.r.bora","name":{"tr":"Fırtına Bora","en":"Storm Bora"},"bot":"standard","cosmetics":{"number":5}},
+ {"id":"ms.r.rifat","name":{"tr":"Usta Rıfat","en":"Master Rifat"},"boss":true,"bot":"master","archetype":"playmaker","look":"rogue_hooded","home_arena":"apartman","cosmetics":{"hat":"hat_straw","kit":"kit_stripes","number":6,"celebration":"cel_wave"}},
+ {"id":"ms.r.defne","name":{"tr":"Zıpzıp Defne","en":"Bouncy Defne"},"bot":"standard","cosmetics":{"number":14}},
+ {"id":"ms.r.tarik","name":{"tr":"Kartal Tarık","en":"Eagle Tarik"},"bot":"standard","look":"barbarian","cosmetics":{"number":21}},
+ {"id":"ms.r.sami","name":{"tr":"Efsane Sami","en":"Legend Sami"},"boss":true,"bot":"master","archetype":"shooter","look":"barbarian","home_arena":"meydan","cosmetics":{"hat":"hat_crown","kit":"kit_gold","number":10,"celebration":"cel_dance"}},
+ {"id":"ms.r.ayse","name":{"tr":"Yıldız Ayşe","en":"Star Ayse"},"bot":"master","look":"rogue_hooded","cosmetics":{"number":17}},
+ {"id":"ms.r.murat","name":{"tr":"Çelik Murat","en":"Steel Murat"},"bot":"master","cosmetics":{"number":23}}
+]}

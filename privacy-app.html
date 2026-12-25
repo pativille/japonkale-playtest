@@ -1,0 +1,288 @@
+<!doctype html>
+<!--
+  v1.2 (2026-12-23): anonim istatistiğe eğitim adımı, maç sonrası seçim, mağaza ve sezon ziyareti, satın alma kartı, giriş, lig ve online bekleme olayları eklendi.
+  v1.1 (2026-12-23): hazır sohbet, klasman, davet ödülü, reklam ödülü ve satın alma bölümleri oyunun bugünkü hâline uyduruldu (ürün sahibi onayı 2026-12-23).
+  v1.0 (2026-12-17): ürün sahibi onayı (metinler avukat onaylı); geliştirici adı Play Console "Feth Tech".
+  v0.3: saklama süreleri (2 yıl hareketsiz hesap · sonuç 2 yıl · kişisiz makbuz 5 yıl; claude/k4-10 @ 01f5097). v0.2: API davranışı claude/k4-10 @ 0d9df8a (kalıcı ürün geri yükleme + biten turnuvanın durumu saklanmaz).
+  Tek kaynak: docs/PRIVACY_DATA_MAP.md. ⚠️ işaretli yerler doldurulmadan / kararlaştırılmadan yayın yok.
+  tools/publish_web.sh bu dosyayı doldurulmamış yer tutucu yoksa yayına kopyalar.
+-->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Japon Kale · Uygulama Gizlilik / App Privacy</title>
+<style>
+  :root { --bg:#0f1820; --fg:#e8eef4; --muted:#a9b6c3; --acc:#ffd13b; --teal:#1ad9cc; --warn:#ff9f43; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { color:var(--acc); font-size:1.6rem; margin:0 0 4px; }
+  h2 { color:var(--teal); font-size:1.15rem; margin:28px 0 6px; }
+  p, li { color:var(--fg); } .muted { color:var(--muted); font-size:.9rem; }
+  .todo { color:var(--warn); font-weight:600; }
+  code { background:#1c2a36; padding:1px 5px; border-radius:4px; font-size:.9em; }
+  nav a, a { color:var(--teal); } nav a { margin-right:12px; }
+  hr { border:0; border-top:1px solid #2a3a48; margin:36px 0; }
+  .tbl { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; } td, th { border-bottom:1px solid #2a3a48; padding:6px 4px; vertical-align:top; text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+
+<section id="tr">
+<h1>Japon Kale · Uygulama Gizlilik Politikası</h1>
+<p class="muted">Android uygulaması (<code>com.japonkale.game</code>) için. Sürüm 1.2 · Son güncelleme: 23 Aralık 2026</p>
+<p class="muted">Web sürümü için ayrı sayfa: <a href="privacy.html">privacy.html</a> (web sürümünde hesap yoktur).</p>
+<p class="muted">Geliştirici / veri sorumlusu: Feth Tech (Google Play geliştirici adı) · iletişim: <a href="mailto:tuhutufe@gmail.com">tuhutufe@gmail.com</a></p>
+
+<p><strong>Kısaca:</strong> Oyun hesapsız tam oynanır. Hesap açarsan (Google ile Giriş) yalnızca rastgele bir hesap numarası ve Google'ın bize verdiği
+takma kimlik saklanır; <strong>e-posta adresin ve adın bizde saklanmaz</strong>. IP adresini veritabanlarımıza yazmayız. Kullanım istatistiği yalnızca
+izin verirsen gönderilir. Reklamlar isteğe bağlıdır ve <strong>kişiselleştirilmemiştir</strong>. Hesabını istediğin an uygulama içinden ya da
+<a href="delete-account.html">bu sayfadan</a> silebilirsin.</p>
+
+<h2>Yaş ve çocuk modu</h2>
+<p>İlk açılışta doğum yılını sorarız; yalnızca yaş grubun (13 altı / 13–15 / 16+) <strong>bu cihazda</strong> tutulur, doğum yılın saklanmaz ve gönderilmez.
+13 yaş altında (çocuk modu) <strong>hesap, satın alma, reklam, bildirim ve istatistik kapalıdır</strong>; oyun çevrimdışı ve misafir olarak oynanır.
+13–15 yaş grubunda reklam isteklerine "reşit olmayan" işareti eklenir.</p>
+
+<h2>Hesap (isteğe bağlı)</h2>
+<ul>
+  <li><strong>Saklananlar:</strong> rastgele hesap numarası, Google'ın bu uygulama için verdiği kimlik numarası (<code>sub</code>), hesabın açılış zamanı;
+    her cihaz için rastgele bir oturum kimliği, oturum anahtarının yalnızca özeti, platform (android) ve son görülme zamanı.</li>
+  <li><strong>Saklanmayanlar:</strong> e-posta, ad, profil fotoğrafı, telefon, IP adresi, konum, rehber.</li>
+  <li><strong>Neden:</strong> ilerlemeni yedeklemek ve cihazların arasında eşitlemek, satın aldıklarını hesabına bağlamak, resmi turnuvaya girebilmen.</li>
+  <li><strong>Satın alma:</strong> Elmas ve paket satın almak için Google ile giriş gerekir; böylece aldıkların hesabında saklanır.</li>
+</ul>
+
+<h2>Bulut kayıt</h2>
+<p>Hesaplıysan oyun ilerlemen (seviye/XP, görevler, açtığın ve taktığın kostümler, kariyer, Altın, Sezon ilerlemesi, oyun içi sayaçlar, hazır listeden seçtiğin takma adın
+numarası, günlük reklam ödülü sayacı) sunucumuzda saklanır; bir önceki sürüm de destek için tutulur. Yaş grubun buluta gönderilmez.
+Hesap silinince kayıt hemen silinir.</p>
+
+<h2>Satın almalar ve Elmas</h2>
+<ul>
+  <li>Ödeme <strong>Google Play</strong> üzerinden yapılır; kart bilgilerin bize gelmez.</li>
+  <li>Satın almanı doğrulamak için Google Play'e sorarız. Bizde saklananlar: makbuz belirtecinin yalnızca özeti (belirtecin kendisi değil), ürün kimliği,
+    Google Play sipariş numarası, durum (tamam / iade) ve zaman; kalıcı ürünlerin (ör. Destekçi Paketi) ve Elmas bakiye hareketlerin.</li>
+  <li>Satın almayı hesabına bağlamak için Google Play'e hesap numaranın tek yönlü bir özetini veririz (hesap numaran açık gitmez).</li>
+  <li>İadeler Google Play'den düzenli olarak kontrol edilir; iade edilen ürün ve Elmas geri alınır.</li>
+  <li>Hesabını silip aynı Google Play hesabıyla yeni bir hesap açarsan, kalıcı ürünlerin (ör. Destekçi Paketi) Google Play'den yeniden doğrulanarak yeni
+    hesabına <strong>geri yüklenir</strong>. Elmas bakiyesi geri yüklenmez.</li>
+</ul>
+
+<h2>Online maç ve resmi turnuva</h2>
+<ul>
+  <li>Online maçta oyun sunucumuz (Google Cloud, Frankfurt) yalnızca maçı oynatmak için gereken hareket bilgisini, takma ad numaranı ve kostüm kimliklerini
+    işler; bunlar maç bitince sunucuda kalmaz. Serbest yazışma ve sesli sohbet yoktur.</li>
+  <li><strong>Hazır sohbet:</strong> online maçta ve odada yalnız hazır listeden mesaj ve emoji gönderebilirsin. Seçtiğin mesajın numarası o odadaki oyunculara iletilir; içeriği
+    saklanmaz. İstemezsen AYARLAR → HESAP → Hazır sohbet: KAPALI.</li>
+  <li><strong>Odadaki oyuncular ne görür?</strong> Hazır listeden seçtiğin takma adını, karakterini, kostümünü, profil çerçeveni, unvanını ve klasman ligini. Google adın,
+    e-postan ve hesap numaran gösterilmez.</li>
+  <li><strong>Klasman:</strong> hesaplıysan online maçlardan kazandığın klasman puanı, ligin, oynadığın sıralı maç sayısı ve günlük maç sayacın hesabına yazılır.</li>
+  <li><strong>Davet ödülü:</strong> aynı odada birlikte maç bitirdiğin farklı hesapların numarası, davet ödülünü verebilmek için saklanır (hesap başına en çok 5 kayıt). Bu numaralar
+    sana ya da başka oyunculara gösterilmez.</li>
+  <li>Hesaplıysan maç sonucun (maç türü, sıran, attığın/yediğin gol, erken ayrılma, zaman) hesabına yazılır.</li>
+  <li>Resmi turnuvaya girersen girişin, turnuvayı tamamladığın ve kazandığın kupa hesabına yazılır. Turnuva sürerken sunucu çökmesine karşı turnuvanın
+    durumu (oyuncuların hesap numarası, takma ad numarası, kostüm ve seviyesi dahil) <strong>yalnızca turnuva sürerken</strong> saklanır ve turnuva
+    bittiği (ya da iptal edildiği) anda silinir; bir turnuva kayıt kapandıktan sonra en çok 1 saat sürer.</li>
+</ul>
+
+<h2>Anonim kullanım istatistiği ve hata özeti (isteğe bağlı)</h2>
+<p>İlk açılışta sorarız (13 yaş altında hiç sorulmaz, kapalıdır). <strong>TAMAM</strong> dersen, cihazında üretilen rastgele bir <strong>kurulum kimliği</strong>yle
+şunlar gönderilir: oyun açılışı, maç başlangıç/bitiş özeti (tür, mod, harita, karakter, zorluk, sıra, süre), seviye atlama, görev, davet paylaşımı/açılışı
+(5 karakterli oda kodu), turnuva özeti, oyun sürümü ve dil. Ayrıca: eğitimde ulaştığın adım; maçtan sonra yaptığın seçim (sıradaki maç, tekrar, rövanş, çıkış); mağaza, sezon, davet ve giriş önerisini görüntülemen, sonuç kartını açman ve paylaşman; satın alma kartının açılması, kapatılması ya da tamamlanması (ürün ve fiyat olmadan); giriş yapıldığı bilgisi (hesap kimliği olmadan); kariyerde bulunduğun lig ve sonucu; günlük hediyenin kaçıncı durağında olduğun, Günün Yıldızı, dönüş hediyesi ve sezon ekranında ulaştığın kademe; online maçta bekleme süresi ve bağlantı kopması. Oyunda bir betik hatası olursa ya da önceki oturum düzgün kapanmadıysa kısa bir
+<strong>hata özeti</strong> gider: hatanın özeti, dosya:satır, oyunun hangi bölümünde olduğu, platform, cihaz sınıfı (düşük/orta/yüksek) ve sürüm numaraları.
+Hata mesajının metni, ekran görüntüsü ya da kişisel bilgi gitmez.</p>
+<p>Bu veriler hesabınla <strong>bağlanmaz</strong> (ayrı sunucu ve ayrı veritabanı), Cloudflare üzerinde tutulur ve <strong>90 gün</strong> sonra otomatik silinir.
+Kapatmak için: <strong>AYARLAR → HESAP → Anonim istatistik: KAPALI</strong>; kurulum kimliği ve gönderilmemiş olaylar cihazından hemen silinir.</p>
+
+<h2>Reklamlar (isteğe bağlı)</h2>
+<p>Maç Sonu ekranında ve oyunun ödül sunduğu yerlerde isteğe bağlı ödüllü reklam (ör. ek Altın) izleyebilirsin. Reklamlar <strong>Google AdMob</strong> tarafından gösterilir. Uygulama
+reklam isteklerini her zaman <strong>kişiselleştirilmemiş</strong> olarak gönderir ve reklam kimliği iznini istemez; içerik sınırı genel izleyici (PG) düzeyindedir.
+AB/İngiltere'de Google'ın onay penceresi, sen İZLE'ye bastığında gerekiyorsa açılır. AdMob, reklamı göstermek, saymak ve kötüye kullanımı önlemek için
+cihaz ve ağ bilgisi (ör. IP adresinden yaklaşık konum) toplayabilir; bu veriler Google'ın politikasına tabidir:
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.
+Google'ın beyanına göre reklam SDK'sı reklam, analiz ve dolandırıcılık önleme amacıyla şunları toplar ve Google ile paylaşır: <strong>IP adresi</strong> (yaklaşık konum), <strong>uygulama etkileşimleri</strong> (uygulamanın açılması, dokunma, video izleme), <strong>tanılama bilgisi</strong> (çökme kaydı, açılış süresi) ve <strong>cihaz kimlikleri</strong> (uygulama kümesi kimliği; reklam kimliği iznini kaldırdığımız için reklam kimliği gönderilmez). Bu veriler aktarım sırasında şifrelenir (TLS). 13 yaş altında reklam hiç yoktur.</p>
+
+<h2>Bildirimler</h2>
+<p>Bu sürüm sana bildirim göndermez ve bildirim belirteci saklamaz. Arkadaş Ligi hatırlatmaları (K4-12) eklenince bu bölüm güncellenecek.</p>
+
+<h2>Cihazında saklananlar</h2>
+<div class="tbl"><table>
+  <tr><td>Oyun ilerlemesi ve ayarlar</td><td>Seviye, görevler, kostümler, kariyer, ses/müzik ve diğer tercihler, yaş grubu.</td></tr>
+  <tr><td>Oturum dosyası</td><td>Hesap numarası, cihaz oturum kimliği ve oturum anahtarı (yalnız hesaplıysan; Android yedeğine girmez).</td></tr>
+  <tr><td>İstatistik dosyası</td><td>İstatistik cevabın; izin verdiysen kurulum kimliği ve gönderilmemiş olaylar.</td></tr>
+  <tr><td>İndirilen içerik</td><td>Sahalar, görevler gibi oyun içeriği.</td></tr>
+  <tr><td>Oda bileti</td><td>Online maçta bağlantı koparsa 60 saniye içinde aynı koltuğa dönmek için.</td></tr>
+</table></div>
+
+<h2>Kimlerle paylaşılır</h2>
+<p>Verilerini <strong>satmayız</strong> ve reklam ya da pazarlama için kimseyle paylaşmayız. Hizmeti çalıştırmak için şu sağlayıcıları kullanırız:</p>
+<ul>
+  <li><strong>Cloudflare</strong> — hesap/kayıt sunucusu ve istatistik sunucusu (Workers + D1). Veritabanları Batı Avrupa bölgesinde çalışır.</li>
+  <li><strong>Google Cloud</strong> — online oyun sunucusu (Frankfurt).</li>
+  <li><strong>Google</strong> — Google ile Giriş (kimlik doğrulama), Google Play (ödeme ve satın alma doğrulaması), AdMob (reklam).</li>
+  <li><strong>GitHub Pages</strong> — oyun içeriğinin indirilmesi.</li>
+</ul>
+<p>Bu sağlayıcılar isteği iletmek için ağ düzeyinde IP adresini görür ve kendi altyapı günlüklerini tutabilir; biz IP adresini veritabanlarımıza yazmayız.
+Oyun sunucusunun barındırıldığı Google Cloud, standart istek günlüğünde bağlantının IP adresini ve tarayıcı/uygulama bilgisini (User-Agent) tutar; bu günlükler <strong>30 gün</strong> sonra otomatik silinir.
+Veriler Türkiye dışındaki sunucularda işlenir (yukarıdaki hizmet sağlayıcılar). Bu yurt dışı aktarım, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) md. 9'da öngörülen <strong>uygun güvencelere</strong> (hizmet sağlayıcılarla yapılan standart sözleşme) dayanılarak yapılır; AB'deki kullanıcılar için GDPR kapsamında sağlayıcıların standart sözleşme hükümleri geçerlidir.</p>
+
+<h2>Ne kadar saklanır</h2>
+<div class="tbl"><table>
+  <tr><th>Veri</th><th>Süre</th></tr>
+  <tr><td>Hesap, bulut kayıt, kalıcı ürünler, Elmas hareketleri, kupalar, klasman, davet ödülü kayıtları</td><td>Hesabını silene dek. Hesabın <strong>2 yıl hiç kullanılmazsa</strong> (uygulama açılmaz, bulut kaydı ve turnuva girişi olmazsa) otomatik olarak silinir; silme, uygulamadan silmeyle aynı şekilde yapılır.</td></tr>
+  <tr><td>Cihaz oturumu</td><td>Çıkış yapana ya da hesabı silene dek (hesap başına en çok 8 cihaz).</td></tr>
+  <tr><td>Satın alma makbuz kaydı</td><td>Hesabın durdukça saklanır. Hesap silinince <strong>hesapla bağı kaldırılır</strong>; bu kişisiz kayıt muhasebe ve iade eşleşmesi için satın alma tarihinden itibaren <strong>5 yıl</strong> sonra otomatik silinir.</td></tr>
+  <tr><td>Online maç sonuçları</td><td>Maçtan <strong>2 yıl</strong> sonra otomatik silinir. Bu süreden önce hesap silinirse hesapla bağı kaldırılır, kişisiz maç kaydı olarak kalır.</td></tr>
+  <tr><td>Turnuva girişi / turnuva geçici durumu</td><td>Giriş: 2 gün sonra otomatik silinir. Turnuva durumu: turnuva bitince silinir (en çok kayıt kapanışından 1 saat sonra). (sunucu arızasıyla turnuva hiç kapanmazsa en geç 7 gün daha)</td></tr>
+  <tr><td>Anonim istatistik ve hata özeti</td><td>90 gün.</td></tr>
+  <tr><td>Kötüye kullanım sayaçları</td><td>3 gün.</td></tr>
+</table></div>
+
+<h2>Hesabını silmek</h2>
+<p>Uygulamada: <strong>AYARLAR → HESAP › → HESABIMI SİL → 3 saniye basılı tut</strong>. Silme <strong>hemen</strong> ve <strong>kalıcı</strong> yapılır,
+bekleme süresi ve geri alma yoktur. Uygulamayı kurmadan silme talebi ve neyin silinip neyin kaldığının ayrıntısı:
+<a href="delete-account.html">delete-account.html</a>. Bu cihazdaki ilerlemen silinmez; oyun misafir olarak devam eder.</p>
+
+<h2>Hakların</h2>
+<p>Verilerine erişme, düzeltme, silme ve itiraz haklarını kullanmak için bize yaz. KVKK md. 11 uyarınca şu haklara sahipsin: kişisel verinin işlenip işlenmediğini öğrenme; işlenmişse bilgi isteme; işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme; eksik ya da yanlış işlenmişse düzeltilmesini isteme; KVKK md. 7 çerçevesinde silinmesini veya yok edilmesini isteme; düzeltme ve silme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme; yalnızca otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme; kanuna aykırı işleme nedeniyle zarara uğrarsan zararın giderilmesini isteme. AB'de yaşıyorsan GDPR kapsamında ayrıca işlemenin kısıtlanmasını isteme, verini taşınabilir biçimde alma, rızanı geri çekme ve denetim makamına şikâyet haklarına sahipsin.</p>
+<p><strong>Hukuki sebepler (KVKK md. 5):</strong> hesap, bulut kayıt, satın alma, online maç ve turnuva verileri <em>sözleşmenin kurulması ve ifası</em> için; satın alma makbuzu <em>hukuki yükümlülük</em> (muhasebe) ve iade eşleşmesi için; kötüye kullanım sayaçları ve güvenlik kayıtları <em>meşru menfaat</em> için; anonim kullanım istatistiği ve kişiselleştirilmemiş ödüllü reklam ise <em>senin tercihinle</em> (AYARLAR'dan kapatılabilir; reklam isteğe bağlıdır) işlenir.</p>
+<p><strong>Başvuru:</strong> talebini aşağıdaki e-posta adresine yaz; en geç <strong>30 gün</strong> içinde ücretsiz yanıt veririz (KVKK md. 13). Yanıtımızı yetersiz bulursan Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin (KVKK md. 14). Anonim istatistik hesabına bağlı olmadığı için kişiye göre bulunamaz; en kolay yol AYARLAR'dan kapatmaktır (kayıtlar 90 günde kendiliğinden silinir).</p>
+
+<h2>Değişiklikler ve iletişim</h2>
+<p>Bu metin değişirse tarih güncellenir. Sorular ve talepler: <a href="mailto:tuhutufe@gmail.com">tuhutufe@gmail.com</a>.</p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Japon Kale · App Privacy Policy</h1>
+<p class="muted">For the Android app (<code>com.japonkale.game</code>). Version 1.2 · Last updated: 23 December 2026</p>
+<p class="muted">Separate page for the web version: <a href="privacy.html">privacy.html</a> (the web version has no accounts).</p>
+<p class="muted">Developer / data controller: Feth Tech (Google Play developer name) · contact: <a href="mailto:tuhutufe@gmail.com">tuhutufe@gmail.com</a></p>
+
+<p><strong>In short:</strong> The game is fully playable without an account. If you create one (Sign in with Google) we store only a random account number and
+the pseudonymous ID Google gives us; <strong>we do not store your email address or name</strong>. We do not write IP addresses to our databases. Usage stats are
+sent only if you allow them. Ads are optional and <strong>non-personalized</strong>. You can delete your account at any time in the app or on
+<a href="delete-account.html">this page</a>.</p>
+
+<h2>Age and kids mode</h2>
+<p>On first launch we ask for your birth year; only your age group (under 13 / 13–15 / 16+) is kept <strong>on this device</strong>; the birth year is not stored or sent.
+Under 13 (kids mode) <strong>accounts, purchases, ads, notifications and stats are off</strong>; the game is played offline as a guest.
+For ages 13–15, ad requests are tagged as "under the age of consent".</p>
+
+<h2>Account (optional)</h2>
+<ul>
+  <li><strong>Stored:</strong> a random account number, the ID Google issues for this app (<code>sub</code>), account creation time; per device a random session ID,
+    only a hash of the session key, the platform (android) and last-seen time.</li>
+  <li><strong>Not stored:</strong> email, name, profile photo, phone, IP address, location, contacts.</li>
+  <li><strong>Why:</strong> to back up and sync your progress across devices, link your purchases to your account, and let you enter official tournaments.</li>
+  <li><strong>Purchases:</strong> buying Gems and packs requires signing in with Google, so what you buy is kept in your account.</li>
+</ul>
+
+<h2>Cloud save</h2>
+<p>If you have an account, your game progress (level/XP, quests, outfits unlocked and equipped, career, Gold, Season progress, in-game counters, the number of the nickname you picked
+from a ready-made list, the daily ad-reward counter) is stored on our server; the previous version is kept for support. Your age group is not sent to the cloud.
+The save is deleted immediately when you delete your account.</p>
+
+<h2>Purchases and Gems</h2>
+<ul>
+  <li>Payment is made through <strong>Google Play</strong>; your card details never reach us.</li>
+  <li>We ask Google Play to verify your purchase. We store: only a hash of the receipt token (not the token itself), the product ID, the Google Play order number,
+    status (done / refunded) and time; your permanent products (e.g. Supporter Pack) and Gem balance entries.</li>
+  <li>To link a purchase to your account we give Google Play a one-way hash of your account number (not the number itself).</li>
+  <li>Refunds are checked regularly with Google Play; refunded products and Gems are taken back.</li>
+  <li>If you delete your account and create a new one with the same Google Play account, your permanent products (e.g. Supporter Pack) are re-verified with
+    Google Play and <strong>restored</strong> to the new account. Gem balances are not restored.</li>
+</ul>
+
+<h2>Online matches and official tournaments</h2>
+<ul>
+  <li>In online matches our game server (Google Cloud, Frankfurt) processes only the movement data, your nickname number and outfit IDs needed to run the match;
+    they are not kept on the server after the match. There is no free-text or voice chat.</li>
+  <li><strong>Quick chat:</strong> in online matches and rooms you can only send messages and emojis from a ready-made list. The number of the message you pick is passed to the players
+    in that room; its content is not stored. To turn it off: SETTINGS → ACCOUNT → Quick chat: OFF.</li>
+  <li><strong>What do players in the room see?</strong> The nickname you picked from the ready-made list, your character, outfit, profile frame, title and rank league. Your Google name,
+    email and account number are not shown.</li>
+  <li><strong>Ranked:</strong> if you have an account, the rank points you earn in online matches, your league, the number of ranked matches played and your daily match counter are written to your account.</li>
+  <li><strong>Invite reward:</strong> the account numbers of different accounts you finished a match with in the same room are stored so that we can give the invite reward (at most 5 entries per account).
+    These numbers are not shown to you or to other players.</li>
+  <li>If you have an account, your match result (match type, rank, goals scored/conceded, leaving early, time) is written to your account.</li>
+  <li>If you enter an official tournament, your entry, completion and any trophy are written to your account. While the tournament runs, its state (including players'
+    account numbers, nickname numbers, outfits and levels) is kept <strong>only while the tournament is running</strong>, in case the server crashes, and is
+    deleted as soon as the tournament ends (or is cancelled); a tournament runs at most 1 hour after registration closes.</li>
+</ul>
+
+<h2>Anonymous usage stats and error summaries (optional)</h2>
+<p>We ask on first launch (never under 13; off). If you tap <strong>OK</strong>, the following is sent with a random <strong>install ID</strong> generated on your device:
+game opens, match start/end summary (type, mode, map, character, difficulty, rank, duration), level-ups, quests, invite shares/opens (5-character room code),
+tournament summary, game version and language. Also: tutorial step reached; the choice you make after a match (next match, play again, revenge, exit); views of the shop, season, invite and sign-in suggestion, and opening or sharing your result card; whether a purchase card was opened, closed or completed (without product or price); that a sign-in happened (without the account ID); your career league and its result; which daily gift step you are on, the Star of the Day, the welcome-back gift and the season tier you reached; online waiting time and disconnections. If a script error happens or the previous session did not close cleanly, a short <strong>error summary</strong> is sent:
+a hash of the error, file:line, which part of the game, platform, device class (low/mid/high) and version numbers. No error message text, screenshots or personal data.</p>
+<p>This data is <strong>not linked</strong> to your account (separate server and database), stored on Cloudflare and deleted automatically after <strong>90 days</strong>.
+To turn it off: <strong>SETTINGS → ACCOUNT → Anonymous stats: OFF</strong>; the install ID and unsent events are deleted from your device right away.</p>
+
+<h2>Ads (optional)</h2>
+<p>On the Match End screen and where the game offers a reward, you can choose to watch a rewarded ad (e.g. extra Gold). Ads are served by <strong>Google AdMob</strong>. The app always sends
+<strong>non-personalized</strong> ad requests and does not request the advertising ID permission; content is limited to general audiences (PG).
+In the EU/UK, Google's consent form opens if required when you tap WATCH. AdMob may collect device and network information (e.g. approximate location from the IP address)
+to show and count ads and prevent fraud; this is governed by Google's policy:
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.
+According to Google's disclosure, the ads SDK collects and shares with Google, for advertising, analytics and fraud prevention: the <strong>IP address</strong> (approximate location), <strong>app interactions</strong> (app launch, taps, video views), <strong>diagnostics</strong> (crash logs, launch time) and <strong>device identifiers</strong> (app set ID; we remove the advertising ID permission, so the advertising ID is not sent). This data is encrypted in transit (TLS). There are no ads under 13.</p>
+
+<h2>Notifications</h2>
+<p>This version does not send you notifications and does not store a notification token. This section will be updated when Friend League reminders (K4-12) ship.</p>
+
+<h2>Stored on your device</h2>
+<div class="tbl"><table>
+  <tr><td>Game progress and settings</td><td>Level, quests, outfits, career, sound/music and other preferences, age group.</td></tr>
+  <tr><td>Session file</td><td>Account number, device session ID and session key (only with an account; excluded from Android backup).</td></tr>
+  <tr><td>Stats file</td><td>Your stats answer; if you allowed it, the install ID and unsent events.</td></tr>
+  <tr><td>Downloaded content</td><td>Game content such as maps and quests.</td></tr>
+  <tr><td>Room ticket</td><td>To return to the same seat within 60 seconds if an online match disconnects.</td></tr>
+</table></div>
+
+<h2>Who we share with</h2>
+<p>We <strong>do not sell</strong> your data and do not share it with anyone for advertising or marketing. We use these providers to run the service:</p>
+<ul>
+  <li><strong>Cloudflare</strong> — account/save server and stats server (Workers + D1). The databases run in the Western Europe region.</li>
+  <li><strong>Google Cloud</strong> — online game server (Frankfurt).</li>
+  <li><strong>Google</strong> — Sign in with Google (authentication), Google Play (payment and purchase verification), AdMob (ads).</li>
+  <li><strong>GitHub Pages</strong> — downloading game content.</li>
+</ul>
+<p>These providers see your IP address at the network level to deliver requests and may keep their own infrastructure logs; we do not write IP addresses to our databases.
+Google Cloud, which hosts the game server, records the connection's IP address and client information (User-Agent) in its standard request log; these logs are deleted automatically after <strong>30 days</strong>.
+Data is processed on servers outside Türkiye (the providers above). This cross-border transfer relies on the <strong>appropriate safeguards</strong> set out in Article 9 of Türkiye's Personal Data Protection Law No. 6698 (KVKK) (standard contracts with the providers); for users in the EU, the providers' standard contractual clauses apply under the GDPR.</p>
+
+<h2>How long we keep it</h2>
+<div class="tbl"><table>
+  <tr><th>Data</th><th>Retention</th></tr>
+  <tr><td>Account, cloud save, permanent products, Gem entries, trophies, ranked data, invite reward entries</td><td>Until you delete your account. If your account is <strong>not used for 2 years</strong> (the app is not opened and there is no cloud save or tournament entry), it is deleted automatically, the same way as deleting it in the app.</td></tr>
+  <tr><td>Device session</td><td>Until you sign out or delete the account (at most 8 devices per account).</td></tr>
+  <tr><td>Purchase receipt record</td><td>Kept while your account exists. When the account is deleted, <strong>the link to your account is removed</strong>; this anonymous record is kept for accounting and refund matching and deleted automatically <strong>5 years</strong> after the purchase date.</td></tr>
+  <tr><td>Online match results</td><td>Deleted automatically <strong>2 years</strong> after the match. If you delete your account earlier, the link to your account is removed and it is kept as an anonymous match record until then.</td></tr>
+  <tr><td>Tournament entry / temporary tournament state</td><td>Entry: deleted automatically after 2 days. Tournament state: deleted when the tournament ends (at most 1 hour after registration closes). (if a server fault means the tournament never closes, at most 7 more days)</td></tr>
+  <tr><td>Anonymous stats and error summaries</td><td>90 days.</td></tr>
+  <tr><td>Abuse-prevention counters</td><td>3 days.</td></tr>
+</table></div>
+
+<h2>Deleting your account</h2>
+<p>In the app: <strong>SETTINGS → ACCOUNT › → DELETE MY ACCOUNT → hold for 3 seconds</strong>. Deletion is <strong>immediate</strong> and <strong>permanent</strong>;
+there is no waiting period and no undo. To request deletion without installing the app, and for details of what is deleted and kept:
+<a href="delete-account.html">delete-account.html</a>. Your progress on this device is not deleted; the game continues as a guest.</p>
+
+<h2>Your rights</h2>
+<p>Write to us to exercise your rights to access, correct, delete or object. Under Article 11 of the KVKK you have the right to: learn whether your personal data is processed; request information if it is; learn the purpose of processing and whether data is used for that purpose; know the third parties in Türkiye or abroad to whom it is transferred; request correction of incomplete or inaccurate data; request deletion or destruction under Article 7; request that corrections and deletions be notified to those third parties; object to a result against you arising solely from automated analysis; and claim compensation for damage caused by unlawful processing. If you live in the EU, under the GDPR you also have the rights to restrict processing, to data portability, to withdraw consent and to lodge a complaint with a supervisory authority.</p>
+<p><strong>Legal bases (KVKK Art. 5 / GDPR Art. 6):</strong> account, cloud save, purchase, online match and tournament data are processed to <em>enter into and perform the contract</em>; purchase receipts for a <em>legal obligation</em> (accounting) and refund matching; abuse-prevention counters and security records for our <em>legitimate interest</em>; anonymous usage statistics and non-personalized rewarded ads <em>by your choice</em> (can be turned off in SETTINGS; ads are optional).</p>
+<p><strong>Requests:</strong> write to the email address below; we reply free of charge within <strong>30 days</strong> at the latest (KVKK Art. 13). If you find our reply insufficient you may complain to the Turkish Personal Data Protection Board (KVKK Art. 14). Anonymous stats are not linked to your account and cannot be found per person; the simplest way is to turn them off in SETTINGS (records are deleted automatically within 90 days).</p>
+
+<h2>Changes and contact</h2>
+<p>If this text changes, the date is updated. Questions and requests: <a href="mailto:tuhutufe@gmail.com">tuhutufe@gmail.com</a>.</p>
+</section>
+</main>
+</body>
+</html>

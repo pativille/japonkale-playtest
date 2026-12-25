@@ -1,0 +1,10 @@
+{"surprise":{"rev":1,"enabled":false,
+ "modes":{"mobile":true,"web":true,"child":true,
+  "child_track":[{"gold":30},{"gold":60},{"item":"hat_bucket"},{"gold":30},{"gold":60},{"item":"emote_heart"},{"gold":30},{"gold":60},{"item":"frame_chalk"},{"gold":30},{"gold":60},{"item":"hat_beret"}]},
+ "points":{"win":3,"play":2,"need":20,"max_banked":3,"daily_boxes":3},
+ "weights":{"gold_s":520,"gold_m":280,"gold_l":90,"cos":80,"char":30},
+ "gold":{"s":30,"m":60,"l":150,"cos_fallback":60,"all_owned":150},
+ "rarity":{"rare":20,"epic":8,"legendary":2},
+ "pity":40,
+ "mystery":{"on":false,"id":"sur.m1","char":"","level":30,
+  "hints":[{"level":20,"show":"color"},{"level":25,"show":"rarity"},{"level":28,"show":"ability"},{"level":30,"show":"reveal"}]}}}

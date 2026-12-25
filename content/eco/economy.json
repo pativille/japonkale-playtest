@@ -1,0 +1,9 @@
+{"economy":{"rev":4,
+ "gold":{"match_pct_of_xp":25,"daily_match_cap":120,"quest":15,"start":100},
+ "level_gold":{"13":125,"15":150,"18":175,"19":200,"22":225,"23":250,"26":300,"28":400},
+ "comp_gold":{"arch_rocker":200,"arch_defender":250,"arch_simitci":275,"arch_davulcu":300,"arch_mucit":375,"arch_falso":450,"arch_kaleci":525,"arch_cowboy":350,"arch_ice_queen":400,"arch_airblender":500,"arch_wizard":550,"arch_baby":600},
+ "ads":{"daily_cap":3,"double_pct":100,"double_season_xp":true,"trial_matches":1},
+ "gift":{"path":[10,10,15,10,10,15,35],"noad_pct":200,"season_xp":100,"trials":1},
+ "today":{"star":30,"welcome":100,"away_days":7,"welcome_gap":28},
+ "cup":{"play":30,"win":70,"per_day":2},
+ "limits":{"gold_price":[100,5000],"gem_price":[50,1000],"offer_min_days":14,"event_min_days":3,"archive_after_min":3,"daily_gold":400}}}

@@ -1,0 +1,16 @@
+{"rewards":[
+ {"id":"number_pick","level":2,"kind":"number","tr":"Forma numarası seçimi","en":"Pick your shirt number"},
+ {"id":"hat_kasket","level":3,"kind":"hat","tr":"Mahalle kasketi","en":"Neighbourhood flat cap"},
+ {"id":"kit_stripes","level":4,"kind":"kit","tr":"Çubuklu forma","en":"Striped kit"},
+ {"id":"cel_wave","level":5,"kind":"celebration","tr":"Gol sevinci: Mahalle selamı","en":"Celebration: Street salute"},
+ {"id":"hat_bandana","level":6,"kind":"hat","tr":"Bandana","en":"Bandana"},
+ {"id":"hat_straw","level":8,"kind":"hat","tr":"Hasır plaj şapkası","en":"Straw beach hat"},
+ {"id":"hat_beanie","level":10,"kind":"hat","tr":"Ponponlu bere","en":"Bobble beanie"},
+ {"id":"cel_slide","level":12,"kind":"celebration","tr":"Gol sevinci: Diz kayışı","en":"Celebration: Knee slide"},
+ {"id":"kit_hoops","level":14,"kind":"kit","tr":"Kuşaklı forma","en":"Hooped kit"},
+ {"id":"kit_halves","level":16,"kind":"kit","tr":"Parçalı forma","en":"Halves kit"},
+ {"id":"hat_crown","level":20,"kind":"hat","tr":"Kağıt taç","en":"Paper crown"},
+ {"id":"cel_dance","level":25,"kind":"celebration","tr":"Gol sevinci: Mahalle dansı","en":"Celebration: Street dance"},
+ {"id":"kit_gold","level":30,"kind":"kit","tr":"Şampiyon forması","en":"Champion kit"},
+ {"id":"arch_defender","level":11,"kind":"character","tr":"Yeni karakter: Kesici","en":"New character: Stopper"}
+]}
