@@ -1,0 +1,4 @@
+{"id":"at","content_version":3,"min_app_version":3,"min_catalog":3,
+ "title":{"tr":"Arkadaş Turnuvası","en":"Friends Cup"},
+ "files":[{"path":"rewards.json","kind":"rewards","sha256":"b9727c1515513dcc6dececc9e00f9e4f6076f00e805c587f9dce07151a01fb66"},
+          {"path":"tournaments.json","kind":"tournament","sha256":"14b59505a5a2a9210380bfc7ee5e4b85792294f8cd8910b4b685a91a5fe9b1e1"}]}

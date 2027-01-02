@@ -1,0 +1,3 @@
+{"official":{"rev":1,"series":[
+ {"id":"tour.haftasonu","defs":["hs_cmt","hs_paz"],"title":{"tr":"Hafta Sonu Kupası","en":"Weekend Cup"},
+  "reward":"tour.haftasonu.cup","when":{"tr":"Cumartesi ve Pazar 15:00 (TR)","en":"Sat & Sun 12:00 UTC"}}]}}

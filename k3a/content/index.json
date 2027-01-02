@@ -1,0 +1,4 @@
+{"format":1,"seq":3,
+ "packs":[{"id":"core","content_version":3,"min_app_version":1,"path":"core/","pack_sha256":"e9fa0ab756fcb69a9fff6a734107cc3322034fb01e3930612359e708e676de47"},
+          {"id":"ms","content_version":1,"min_app_version":1,"path":"ms/","pack_sha256":"e18d50092432ac3d9637a90e84eafbb7f0c809c6cb3a4b02638b9b4603b82dc0"},
+          {"id":"nick","content_version":1,"min_app_version":2,"path":"nick/","pack_sha256":"1c3878b7d2344a236214acf0ea3e90b7ab949db8d8b720b5dc49873f7bbe3869"}]}

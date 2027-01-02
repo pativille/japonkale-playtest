@@ -1,0 +1,3 @@
+{"id":"cfg","content_version":1,"min_app_version":11,
+ "title":{"tr":"Ayarlar","en":"Settings"},
+ "files":[{"path":"config.json","kind":"config","sha256":"50cc02f2495b47518d7bd0c733a0c6c1b22d1f310f49b38ef0b0209203fc85a4"}]}

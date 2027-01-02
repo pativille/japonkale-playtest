@@ -1,0 +1,7 @@
+{"id":"core","content_version":23,"min_app_version":29,"min_catalog":6,
+ "title":{"tr":"Çekirdek","en":"Core"},
+ "files":[{"path":"rewards.json","kind":"rewards","sha256":"f072d916332ce386ba7189e0398e968f4590b020e5d6dcb973500dd3a4ef20bd"},
+          {"path":"quests.json","kind":"quests","sha256":"aaaf87127fa75cc1257285cbc460eca86ea9401c3dc0e3449647d5c5531bc438"},
+          {"path":"stages.json","kind":"stages","sha256":"9ea2dada9111b4f8f65430a6280e695ff3c82bdf9f5028337bbffee883337a0d"},
+          {"path":"career.json","kind":"career","sha256":"5ccb60eb97b3996d9a50e29c032af2df59bd79812c378a8bc745b8ea19f3122a"},
+          {"path":"tutorial.json","kind":"tutorial","sha256":"80de77409c4282ca0442735dedae5f3eddace75c1247925dc360a7891e1668d9"}]}
